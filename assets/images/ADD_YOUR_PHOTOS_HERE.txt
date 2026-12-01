@@ -1,0 +1,8 @@
+Add your couple/gallery photos to this folder.
+Recommended filenames:
+- couple-1.jpg
+- couple-2.jpg
+- engagement-1.jpg
+- family-1.jpg
+Then update the image filenames in index.html's gallery section.
+Supported formats: JPG, PNG, WEBP.

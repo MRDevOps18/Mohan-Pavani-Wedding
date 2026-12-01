@@ -1,0 +1,4 @@
+Place your wedding/background music file in this folder, for example:
+wedding-music.mp3
+Then update the audio source path in index.html to assets/music/wedding-music.mp3.
+Use music you own or have permission to use. Browsers usually require a guest to tap Play before music starts.
