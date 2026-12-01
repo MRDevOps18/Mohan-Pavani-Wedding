@@ -71,7 +71,6 @@ if(!musicToggle || !weddingAudio){return;}
 function setMusicState(playing){
   musicToggle.classList.toggle("muted",!playing);
   musicToggle.innerHTML='<span class="dot"></span>'+(playing?"Pause":"Play");
-  weddingAudio.muted=false;
   if(playing){
     weddingAudio.volume=0.6;
     weddingAudio.play().catch(()=>{setMusicState(false);});
@@ -79,34 +78,21 @@ function setMusicState(playing){
     weddingAudio.pause();
   }
 }
-function tryMutedAutoPlay(){
+function tryAutoPlay(){
   if(!weddingAudio.src){return;}
-  weddingAudio.muted=true;
-  weddingAudio.volume=0.6;
-  weddingAudio.play().catch(()=>{});
-}
-function startWithSound(){
-  weddingAudio.muted=false;
   weddingAudio.volume=0.6;
   weddingAudio.play().then(()=>setMusicState(true)).catch(()=>setMusicState(false));
 }
 
-
-musicToggle.addEventListener("click",()=>{
-  if(weddingAudio.paused || weddingAudio.muted){
-    startWithSound();
-  } else {
-    setMusicState(false);
-  }
-});
+musicToggle.addEventListener("click",()=>setMusicState(weddingAudio.paused));
 weddingAudio.addEventListener("error",()=>{musicToggle.style.display='none';});
-weddingAudio.addEventListener("canplay", tryMutedAutoPlay);
-weddingAudio.addEventListener("loadeddata", tryMutedAutoPlay);
-document.addEventListener("pointerdown", startWithSound, {once:true});
-document.addEventListener("keydown", startWithSound, {once:true});
-tryMutedAutoPlay();
+weddingAudio.addEventListener("canplay", tryAutoPlay);
+weddingAudio.addEventListener("loadeddata", tryAutoPlay);
+document.addEventListener("pointerdown", tryAutoPlay, {once:true});
+document.addEventListener("keydown", tryAutoPlay, {once:true});
+tryAutoPlay();
 });
 </script>
 <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle music"><span class="dot"></span>Pause</button>
-<audio id="weddingAudio" src="assets/music/wedding-music.mp3" loop preload="auto" autoplay muted></audio>
+<audio id="weddingAudio" src="assets/music/wedding-music.mp3" loop preload="auto" autoplay></audio>
 </body></html>
