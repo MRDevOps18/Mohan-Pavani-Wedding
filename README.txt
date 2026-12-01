@@ -13,7 +13,8 @@ Gallery photo filenames currently used:
 
 Music:
 - Add your own licensed music file as assets/music/wedding-music.mp3.
-- Guests must press Play because browsers commonly block autoplay sound.
+- The page attempts to start the music with sound when it opens. Browser autoplay
+  policies may block sound until the guest clicks Play or interacts with the page.
 
 Location:
 - Google Maps points to QR4R+HJX, Ravulapalem, Andhra Pradesh 533238.
