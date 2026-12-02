@@ -68,28 +68,48 @@ revealItems.forEach(item=>revealObserver.observe(item));const galleryTrack=docum
 const musicToggle=document.getElementById("musicToggle");
 const weddingAudio=document.getElementById("weddingAudio");
 if(!musicToggle || !weddingAudio){return;}
-function setMusicState(playing){
+let lastAutoPlayAttempt=0;
+let firstGestureAttempted=false;
+function removeAutoPlayListeners(){
+  document.removeEventListener("pointerdown",tryAutoPlay);
+  document.removeEventListener("touchstart",tryAutoPlay);
+  document.removeEventListener("click",tryAutoPlay);
+  document.removeEventListener("keydown",tryAutoPlay);
+}
+function updateMusicToggle(playing){
   musicToggle.classList.toggle("muted",!playing);
   musicToggle.innerHTML='<span class="dot"></span>'+(playing?"Pause":"Play");
+}
+function setMusicState(playing){
   if(playing){
     weddingAudio.volume=0.6;
-    weddingAudio.play().catch(()=>{setMusicState(false);});
+    weddingAudio.play().catch(()=>updateMusicToggle(false));
   } else {
     weddingAudio.pause();
   }
 }
-function tryAutoPlay(){
-  if(!weddingAudio.src){return;}
+function tryAutoPlay(event){
+  if(event && musicToggle.contains(event.target)){return;}
+  if(!weddingAudio.src || !weddingAudio.paused){return;}
+  const now=Date.now();
+  if(event){
+    if(firstGestureAttempted && now-lastAutoPlayAttempt<500){return;}
+    firstGestureAttempted=true;
+  } else if(now-lastAutoPlayAttempt<500){return;}
+  lastAutoPlayAttempt=now;
   weddingAudio.volume=0.6;
-  weddingAudio.play().then(()=>setMusicState(true)).catch(()=>setMusicState(false));
+  weddingAudio.play().catch(()=>{if(weddingAudio.paused){updateMusicToggle(false);}});
 }
 
 musicToggle.addEventListener("click",()=>setMusicState(weddingAudio.paused));
-weddingAudio.addEventListener("error",()=>{musicToggle.style.display='none';});
-weddingAudio.addEventListener("canplay", tryAutoPlay);
-weddingAudio.addEventListener("loadeddata", tryAutoPlay);
-document.addEventListener("pointerdown", tryAutoPlay, {once:true});
-document.addEventListener("keydown", tryAutoPlay, {once:true});
+weddingAudio.addEventListener("play",()=>{updateMusicToggle(true);removeAutoPlayListeners();});
+weddingAudio.addEventListener("pause",()=>updateMusicToggle(false));
+weddingAudio.addEventListener("error",()=>{musicToggle.style.display='none';removeAutoPlayListeners();});
+document.addEventListener("pointerdown",tryAutoPlay);
+document.addEventListener("touchstart",tryAutoPlay,{passive:true});
+document.addEventListener("click",tryAutoPlay);
+document.addEventListener("keydown",tryAutoPlay);
+updateMusicToggle(false);
 tryAutoPlay();
 });
 </script>

@@ -2,6 +2,7 @@ MOHAN & PAVANI WEDDING INVITATION
 
 Folder structure:
 - index.html
+- script.js                         Page interactions, gallery, countdown, and music
 - assets/images/ganesha-gold.png       Original gold Ganesha artwork with transparent background
 - assets/images/                     Put couple/gallery photos here
 - assets/music/                      Put wedding-music.mp3 here
